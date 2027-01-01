@@ -1,8 +1,10 @@
 import axios from 'axios';
 
+const apiBaseURL = import.meta.env.VITE_API_BASE_URL?.trim();
+
 const axiosClient = axios.create({
-  baseURL: 'http://5.189.158.5:8080/',
-  // baseURL: 'https://admin.qdtu.uz/api',
+  // Leave undefined to use same-origin requests when no API URL is configured.
+  baseURL: apiBaseURL || undefined,
   headers: {
     'Content-Type': 'application/json',
   },
